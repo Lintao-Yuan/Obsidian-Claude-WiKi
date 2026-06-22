@@ -1,0 +1,24 @@
+.DS_Store
+Thumbs.db
+
+# Editor and OS state
+.vscode/
+.idea/
+
+# Python / Node leftovers
+node_modules/
+__pycache__/
+
+# Obsidian local state
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+**/.obsidian/cache/
+**/.trash/
+
+# Claudian local state
+**/.claudian/sessions/
+**/.obsidian/plugins/realclaudian/data.json
+
+# Local runtime files
+*.log
+*.tmp

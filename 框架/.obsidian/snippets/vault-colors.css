@@ -1,0 +1,85 @@
+/* ============================================
+   vault-colors.css
+   按 wiki/ 下子目录给文件管理器节点上色
+   参考: AgriciDaniel/claude-obsidian
+   ============================================ */
+
+/* Sources 摘要页 - 绿色 */
+.nav-folder-title[data-path="wiki/sources"],
+.nav-file-title[data-path^="wiki/sources/"] {
+  color: #43b581;
+}
+
+/* Concepts 概念页 - 蓝色 */
+.nav-folder-title[data-path="wiki/concepts"],
+.nav-file-title[data-path^="wiki/concepts/"] {
+  color: #5e9bff;
+}
+
+/* Entities 实体页 - 紫色 */
+.nav-folder-title[data-path="wiki/entities"],
+.nav-file-title[data-path^="wiki/entities/"] {
+  color: #b48cff;
+}
+
+/* Syntheses 综合页 - 橙色 */
+.nav-folder-title[data-path="wiki/syntheses"],
+.nav-file-title[data-path^="wiki/syntheses/"] {
+  color: #ff9f43;
+}
+
+/* Comparisons 对比页 - 青色 */
+.nav-folder-title[data-path="wiki/comparisons"],
+.nav-file-title[data-path^="wiki/comparisons/"] {
+  color: #38d9d1;
+}
+
+/* Meta 元配置 - 灰色弱化 */
+.nav-folder-title[data-path="wiki/meta"],
+.nav-file-title[data-path^="wiki/meta/"] {
+  color: #8b8b8b;
+  font-style: italic;
+}
+
+/* ============================================
+   Raw 子目录 - 不同色系区分资料类型
+   ============================================ */
+
+/* Articles - 浅绿 */
+.nav-folder-title[data-path="raw/articles"] {
+  color: #7ed957;
+}
+
+/* Papers - 浅蓝 */
+.nav-folder-title[data-path="raw/papers"] {
+  color: #6db4ff;
+}
+
+/* Transcripts - 浅紫 */
+.nav-folder-title[data-path="raw/transcripts"] {
+  color: #c8a2ff;
+}
+
+/* ============================================
+   Wiki 三大核心文件加粗
+   ============================================ */
+.nav-file-title[data-path="wiki/index.md"] .nav-file-title-content,
+.nav-file-title[data-path="wiki/log.md"] .nav-file-title-content,
+.nav-file-title[data-path="wiki/hot.md"] .nav-file-title-content,
+.nav-file-title[data-path="wiki/overview.md"] .nav-file-title-content {
+  font-weight: 700;
+}
+
+/* ============================================
+   Hover 效果增强
+   ============================================ */
+.nav-file-title:hover,
+.nav-folder-title:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+/* ============================================
+   Graph View 节点配色提示
+   (实际 Graph 节点颜色还需在 .obsidian/graph.json 配置 colorGroups)
+   ============================================ */

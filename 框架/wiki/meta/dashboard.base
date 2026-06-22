@@ -1,0 +1,121 @@
+filters:
+  and:
+    - file.folder.startsWith("wiki")
+    - file.ext == "md"
+formulas:
+  display_type: if(type, type, "untyped")
+properties:
+  file.name:
+    displayName: 标题
+  type:
+    displayName: 类型
+  status:
+    displayName: 状态
+  confidence:
+    displayName: 可信度
+  cluster:
+    displayName: Cluster
+  created:
+    displayName: 创建
+  updated:
+    displayName: 更新
+views:
+  - type: table
+    name: 全部 Wiki 页
+    order:
+      - file.name
+      - type
+      - status
+      - confidence
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+  - type: table
+    name: Sources
+    filters:
+      and:
+        - type == "source"
+    order:
+      - file.name
+      - author
+      - date_published
+      - date_ingested
+      - confidence
+    sort:
+      - property: date_ingested
+        direction: DESC
+  - type: table
+    name: Concepts
+    filters:
+      and:
+        - type == "concept"
+    order:
+      - file.name
+      - cluster
+      - cluster_role
+      - confidence
+      - updated
+    sort:
+      - property: cluster
+        direction: ASC
+  - type: table
+    name: Entities
+    filters:
+      and:
+        - type == "entity"
+    order:
+      - file.name
+      - entity_type
+      - updated
+    sort:
+      - property: entity_type
+        direction: ASC
+  - type: table
+    name: Syntheses
+    filters:
+      and:
+        - type == "synthesis"
+    order:
+      - file.name
+      - date
+      - status
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: Comparisons
+    filters:
+      and:
+        - type == "comparison"
+    order:
+      - file.name
+      - date
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: ⚠️ Draft 状态
+    filters:
+      and:
+        - status == "draft"
+        - type != "meta"
+    order:
+      - file.name
+      - type
+      - updated
+    sort:
+      - property: updated
+        direction: ASC
+  - type: table
+    name: ⚠️ 低可信度
+    filters:
+      and:
+        - confidence == "low"
+    order:
+      - file.name
+      - type
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
